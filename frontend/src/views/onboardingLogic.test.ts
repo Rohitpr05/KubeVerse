@@ -65,3 +65,19 @@ test('explainFailure includes the real detail string when one is provided, rathe
   const message = explainFailure('docker', 'Cannot connect to the Docker daemon');
   assert.match(message, /Cannot connect to the Docker daemon/);
 });
+
+test('explainFailure explains a Docker socket permission error as an access problem, not a missing install', () => {
+  const message = explainFailure('docker', 'permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock');
+  assert.match(message, /Docker is installed/);
+  assert.match(message, /cannot access it/);
+  assert.match(message, /sudo usermod -aG docker \$USER/);
+  assert.match(message, /log out and back in/);
+  assert.match(message, /root-level access/);
+  assert.doesNotMatch(message, /Not detected/);
+});
+
+test('explainFailure keeps the generic Docker message for failures other than permission denied', () => {
+  const message = explainFailure('docker', 'Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?');
+  assert.match(message, /^Not detected\. KubeVerse needs Docker to run containerized projects\. Start Docker and try again\./);
+  assert.doesNotMatch(message, /usermod/);
+});

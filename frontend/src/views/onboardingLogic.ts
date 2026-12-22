@@ -40,6 +40,9 @@ export function continueLabel(checks: Check[]): 'Continue' | 'Continue Anyway' {
 export function explainFailure(key: string, detail: string | undefined): string {
   switch (key) {
     case 'docker':
+      if (detail && /permission denied/i.test(detail)) {
+        return 'Docker is installed, but your user account cannot access it. Add yourself to the docker group with `sudo usermod -aG docker $USER`, then log out and back in. Note: members of the docker group effectively have root-level access to this machine.';
+      }
       return `Not detected. KubeVerse needs Docker to run containerized projects. Start Docker and try again.${detail ? ` (${detail})` : ''}`;
     case 'kubernetes':
       return 'Your Kubernetes cluster is currently unavailable. Start or enable Kubernetes and try again.';
