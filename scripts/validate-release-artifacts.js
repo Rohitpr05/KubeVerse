@@ -22,7 +22,7 @@ const version = JSON.parse(readFileSync(join(root, 'desktop', 'package.json'), '
 // "x64" for anything else (including NSIS's .exe).
 const expectedByPlatform = {
   linux: [
-    { label: 'AppImage', pattern: new RegExp(`^KubeVerse-${escapeRegExp(version)}-linux-x86_64\\.AppImage$`) },
+    { label: 'AppImage', pattern: new RegExp(`^KubeVerse-${escapeRegExp(version)}-x86_64\\.AppImage$`) },
     { label: 'deb', pattern: new RegExp(`^KubeVerse-${escapeRegExp(version)}-linux-amd64\\.deb$`) },
   ],
   win32: [

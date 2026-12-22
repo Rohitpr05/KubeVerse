@@ -80,6 +80,9 @@
       "syncDesktopName": true,
       "icon": "build/icon.png",
       "description": "Local-first workstation for learning Docker and Kubernetes"
+    },
+    "toolsets": { "appimage": "1.0.3" },
+    "appImage": { "artifactName": "KubeVerse-${version}-${arch}.${ext}" 
     }
   },
   "dependencies": {
