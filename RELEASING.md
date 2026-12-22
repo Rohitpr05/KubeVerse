@@ -51,7 +51,7 @@ npm run package --workspace=@kubeverse/desktop
 node scripts/validate-release-artifacts.js
 ```
 
-On Linux this produces `desktop/release/KubeVerse-<version>-linux-x86_64.AppImage`
+On Linux this produces `desktop/release/KubeVerse-<version>-x86_64.AppImage`
 and `desktop/release/KubeVerse-<version>-linux-amd64.deb`. Windows artifacts
 (`KubeVerse-<version>-win-x64.exe`) can only be built and meaningfully
 inspected on a real Windows machine or the Windows CI runner (see §7) — do
@@ -124,7 +124,9 @@ been verified.
   — never claim a Windows build "works" based on the Linux build succeeding,
   a local cross-compile, or code review alone.
 - Confirm the GitHub Release page shows both platform artifacts attached,
-  with filenames matching `KubeVerse-<version>-<os>-<arch>.<ext>`.
+  with filenames matching `KubeVerse-<version>-<os>-<arch>.<ext>` for the
+  `.deb` and `.exe`, and `KubeVerse-<version>-x86_64.AppImage` for the
+  AppImage (no `linux` in the name, as the AppImage catalog requires).
 - **Confirm the update-metadata files are attached too, not just the
   installers**: `latest.yml` (Windows) and `latest-linux.yml` (Linux) —
   `electron-updater` reads these specifically to detect a new version; a
@@ -174,7 +176,9 @@ gh api repos/Rohitpr05/KubeVerse/releases/tags/vX.Y.Z
 ```
 
 Since each asset is already named by platform
-(`KubeVerse-<version>-win-x64.exe` vs. the two `-linux-*` assets), summing by
+(`KubeVerse-<version>-win-x64.exe` vs. the Linux
+`KubeVerse-<version>-linux-amd64.deb` and `KubeVerse-<version>-x86_64.AppImage`
+assets), summing by
 filename already separates Windows from Linux downloads. Be precise about
 what this number actually means: it counts **asset downloads** (an HTTP GET
 against the asset URL) — not release-page views, not installations, and not
